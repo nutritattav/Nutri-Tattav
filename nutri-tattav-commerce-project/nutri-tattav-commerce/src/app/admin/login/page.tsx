@@ -1,0 +1,6 @@
+ "use client";
+import { useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+export default function AdminLogin(){const [email,setEmail]=useState(""),[password,setPassword]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false);
+ async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");const s=createClient();const {error}=await s.auth.signInWithPassword({email,password});setBusy(false);if(error){setError("Login failed. Check your credentials.");return;}window.location.href="/admin";}
+ return <section className="page wrap"><div className="panel" style={{maxWidth:430,margin:"35px auto"}}><div className="kicker">STORE MANAGEMENT</div><h1 className="pageTitle" style={{fontSize:32}}>Admin login</h1><form onSubmit={submit}><input className="field" type="email" placeholder="Admin email" value={email} onChange={e=>setEmail(e.target.value)} required style={{marginBottom:12}}/><input className="field" type="password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)} required style={{marginBottom:12}}/>{error&&<p style={{color:"#a33"}}>{error}</p>}<button className="btn" disabled={busy}>{busy?"SIGNING IN…":"SIGN IN"}</button></form></div></section>}
